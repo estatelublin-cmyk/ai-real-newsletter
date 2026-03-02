@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="3AI Real — The daily AI newsletter for people who hate AI newsletters. 3 stories. 3 use cases. 1 bottom line. No hype." />
+  <meta property="og:title" content="3AI Real" />
+  <meta property="og:description" content="The AI news you need. Minus the BS you don't." />
+  <title>3AI Real — The AI newsletter for people who hate AI newsletters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">3AI <span class="accent">Real</span></div>
+      <p class="tagline">The AI news you need. Minus the BS you don't.</p>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Daily AI news for people who are actually busy.</h1>
+      <p class="hero-sub">
+        3 stories that matter. 3 real-world use cases. 1 clear takeaway.<br />
+        Under 5 minutes. Every weekday morning. Free.
+      </p>
+
+      <!-- SUBSCRIBE FORM -->
+      <form id="subscribe-form" class="subscribe-form" novalidate>
+        <div class="form-row">
+          <input
+            type="email"
+            id="email-input"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+            class="email-input"
+          />
+          <button type="submit" id="submit-btn" class="submit-btn">
+            Subscribe — it's free
+          </button>
+        </div>
+        <p class="form-fine-print">No spam. Unsubscribe anytime. Your email is only used to send this newsletter.</p>
+      </form>
+
+      <div id="success-msg" class="success-msg" hidden>
+        You're in. First issue hits your inbox tomorrow morning.
+      </div>
+      <div id="already-msg" class="already-msg" hidden>
+        You're already subscribed. See you tomorrow.
+      </div>
+      <div id="error-msg" class="error-msg" hidden></div>
+    </section>
+
+    <!-- SAMPLE ISSUE -->
+    <section class="sample">
+      <p class="sample-label">What you'll get — today's format:</p>
+
+      <div class="newsletter-preview">
+
+        <div class="preview-header">
+          <span class="preview-logo">3AI Real</span>
+          <span class="preview-date">Daily | AI-curated</span>
+        </div>
+
+        <div class="preview-section-label">THE BIG 3 — Today's Top AI Stories</div>
+
+        <div class="preview-story">
+          <div class="preview-story-num">Story 1</div>
+          <h3 class="preview-headline">Google Deploys Gemini Across 6 Billion Android Devices — Starting With Smart Reply</h3>
+          <p class="preview-body"><strong>What happened:</strong> Google began rolling out on-device Gemini Nano to all Android 12+ devices globally, starting with smart reply in Gboard. No cloud call, no data leaving the device.</p>
+          <p class="preview-body"><strong>Why it matters:</strong> The cost of inference just moved to hardware you don't pay for. Every app developer building on Android now has a capable LLM available locally — no API bills.</p>
+          <span class="verdict verdict-green">🟢 Real</span>
+        </div>
+
+        <div class="preview-story">
+          <div class="preview-story-num">Story 2</div>
+          <h3 class="preview-headline">EU AI Act Enforcement Office Publishes First 85 Compliance Checklists</h3>
+          <p class="preview-body"><strong>What happened:</strong> The European AI Office released sector-specific compliance checklists for high-risk AI systems under the EU AI Act, covering healthcare, HR, and critical infrastructure.</p>
+          <p class="preview-body"><strong>Why it matters:</strong> Checklists are boring until they're enforceable. Companies deploying AI in regulated sectors in Europe now have a concrete audit target.</p>
+          <span class="verdict verdict-yellow">🟡 Developing</span>
+        </div>
+
+        <div class="preview-section-label" style="margin-top:28px;">3 USE CASES THAT ACTUALLY WORK</div>
+
+        <div class="preview-usecase">
+          <div class="preview-usecase-meta">Use Case 1 · Walmart</div>
+          <h3 class="preview-headline">Real-Time Shelf Gap Detection via Computer Vision</h3>
+          <p class="preview-body">Walmart deployed camera-based CV across 2,300 US stores to detect out-of-stock items and trigger restocking alerts. Integrated directly into associate task queues — no dashboard required.</p>
+          <p class="preview-body"><strong>Results:</strong> 16% reduction in out-of-stock incidents. Shrink reduced by an additional 8% as a side effect of continuous aisle monitoring.</p>
+          <span class="verdict verdict-green">🟢 Steal-ability: Grab &amp; Go</span>
+        </div>
+
+        <div class="preview-section-label" style="margin-top:28px;">THE BOTTOM LINE</div>
+        <p class="preview-bottom-line">On-device AI is quietly solving the API cost problem that every startup talks about but nobody wants to fund. Meanwhile, the EU's enforcement apparatus is gearing up faster than most companies are compliance-planning. Pay attention to both.</p>
+        <p class="preview-action"><strong>Today's action:</strong> If you ship on Android, read Google's Gemini Nano capability docs. Specifically the MediaPipe integration — it's copy-paste ready.</p>
+
+        <p class="preview-signoff">Stay real. — <strong>3AI</strong></p>
+
+      </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section class="values">
+      <div class="value-item">
+        <span class="value-icon">🔺</span>
+        <h3>Only what matters</h3>
+        <p>3 stories, selected by editorial criteria — not traffic or clicks. If something doesn't move the needle, it doesn't make the cut.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">⚡</span>
+        <h3>Real deployments, real numbers</h3>
+        <p>Use cases from companies actually in production. No pilots. No "exploring partnerships." No invented soft metrics.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">🎯</span>
+        <h3>One actionable takeaway</h3>
+        <p>Every edition ends with something you can actually do. Research, test, build, or avoid. Not "stay tuned for more."</p>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="bottom-cta">
+      <p>It's free. It's daily. It doesn't waste your time.</p>
+      <form id="subscribe-form-2" class="subscribe-form" novalidate>
+        <div class="form-row">
+          <input
+            type="email"
+            id="email-input-2"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+            class="email-input"
+          />
+          <button type="submit" id="submit-btn-2" class="submit-btn">
+            Subscribe free
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>3AI Real &mdash; Published daily. No spam. Unsubscribe anytime.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ============================================================
+    // CONFIGURATION — fill in your Supabase project values
+    // The ANON key is safe to include in public JS (RLS enforces INSERT-only access)
+    // ============================================================
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';
+    // ============================================================
+
+    function subscribeEmail(email, btn, formEl) {
+      btn.disabled = true;
+      btn.textContent = 'Subscribing...';
+
+      fetch(`${SUPABASE_URL}/rest/v1/subscribers`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ email: email, confirmed: true })
+      })
+      .then(res => {
+        if (res.ok || res.status === 201) {
+          formEl.hidden = true;
+          document.getElementById('success-msg').hidden = false;
+        } else if (res.status === 409) {
+          formEl.hidden = true;
+          document.getElementById('already-msg').hidden = false;
+        } else {
+          return res.json().then(err => {
+            showError('Something went wrong. Try again in a moment.');
+            console.error('Subscribe error:', err);
+            btn.disabled = false;
+            btn.textContent = 'Subscribe — it\'s free';
+          });
+        }
+      })
+      .catch(err => {
+        showError('Network error. Check your connection and try again.');
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = 'Subscribe — it\'s free';
+      });
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.hidden = false;
+    }
+
+    function attachForm(formId, inputId, btnId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById(inputId).value.trim();
+        if (!email) return;
+        subscribeEmail(email, document.getElementById(btnId), document.getElementById('subscribe-form'));
+      });
+    }
+
+    attachForm('subscribe-form', 'email-input', 'submit-btn');
+    attachForm('subscribe-form-2', 'email-input-2', 'submit-btn-2');
+  </script>
+
+</body>
+</html>
