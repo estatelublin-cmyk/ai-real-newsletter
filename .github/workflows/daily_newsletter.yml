@@ -1,0 +1,65 @@
+name: Daily 3AI Real Newsletter
+
+on:
+  # Runs every day at 8:00 AM Lisbon time (WET = UTC+0; switches to WEST/UTC+1 in summer)
+  schedule:
+    - cron: '0 8 * * *'
+
+  # Allows manual triggering from the GitHub Actions UI
+  # USE THIS TO TEST before the daily cron fires
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (generate content but skip sending)'
+        type: boolean
+        default: false
+      test_email:
+        description: 'Send only to this email address (leave blank for all subscribers)'
+        type: string
+        default: ''
+
+jobs:
+  send-newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15    # Hard stop — prevents hung API calls burning minutes
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'            # Cache pip deps based on requirements.txt hash
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run newsletter pipeline
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FROM_EMAIL: ${{ secrets.FROM_EMAIL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: |
+          ARGS=""
+
+          # Handle dry_run input (from workflow_dispatch)
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+
+          # Handle test_email input (from workflow_dispatch)
+          if [ -n "${{ github.event.inputs.test_email }}" ]; then
+            ARGS="$ARGS --test-email=${{ github.event.inputs.test_email }}"
+          fi
+
+          python newsletter/main.py $ARGS
+
+      - name: Log completion timestamp
+        if: always()
+        run: echo "Pipeline completed at $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
