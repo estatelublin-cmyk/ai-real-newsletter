@@ -1,13 +1,13 @@
 name: Daily 3AI Real Newsletter
 
-on:
-  # Runs every day at 8:00 AM Lisbon time (WET = UTC+0; switches to WEST/UTC+1 in summer)
-  schedule:
-    - cron: '0 8 * * *'
+#on:
+  ## Runs every day at 8:00 AM Lisbon time (WET = UTC+0; switches to WEST/UTC+1 in summer)
+  #schedule:
+    #- cron: '0 8 * * *'
 
   # Allows manual triggering from the GitHub Actions UI
   # USE THIS TO TEST before the daily cron fires
-  workflow_dispatch:
+# DISABLED:   workflow_dispatch:
     inputs:
       dry_run:
         description: 'Dry run (generate content but skip sending)'
